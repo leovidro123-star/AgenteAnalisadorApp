@@ -1,0 +1,36 @@
+=== PASSO ÚNICO (recomendado) ===
+1. Salve o AgenteAnalisadorApp.zip na pasta Download do celular.
+2. Instale o Termux pelo F-Droid e abra.
+3. Cole UMA linha no Termux (e permita o acesso aos arquivos quando o Android pedir):
+   termux-setup-storage; sleep 6; pkg install -y unzip && unzip -o /sdcard/Download/AgenteAnalisadorApp.zip -d ~ && bash ~/AgenteAnalisadorApp/instalar_tudo.sh
+4. Na 1ª vez ele abre o GitHub: toque em "Generate token", copie e cole no Termux.
+5. Espere (uns 10 a 15 minutos). No fim ele abre o instalador do aplicativo.
+   O Android sempre pede permissões (arquivos, instalar apps, "Executar comandos no Termux"): são obrigatórias e não dá para pular.
+
+=== Passo a passo manual (antigo) ===
+AGENTE ANALISADOR v0.2 - passo a passo
+A) GERAR O APK (sem computador):
+ 1. Crie um repositório no GitHub e envie TODO o conteúdo desta pasta.
+ 2. Aba Actions > Build APK > Run workflow. Ao terminar, baixe "AgenteAnalisador-apk" (app-debug.apk).
+B) PREPARAR O TERMUX (uma vez):
+ 1. Instale o Termux pelo F-Droid.
+ 2. Copie a pasta "termux" para o celular e, no Termux: bash instalar.sh
+C) USAR:
+ 1. Instale o APK. Em Configurações > Apps > Agente Analisador > Permissões, ative "Executar comandos no Termux".
+ 2. Abra o app: cole as chaves de IA (até 10) e o token do GitHub (links na própria tela).
+ 3. Analisar um app: abra o app alvo, volte ao Agente, toque "Detectar app que estava aberto"
+    (na primeira vez ele abre a tela de "Acesso ao uso": ative o Agente Analisador).
+    Ou digite o nome. Toque "Analisar". Aparece OK + nome salvo e o app entra em "Meus apps analisados" (botão abrir).
+D) Pesquisa: escreva "pesquise ..." na caixa principal.
+E) REA (github.com/morluto/rea): se o app analisado tiver JavaScript (React Native, Cordova, Capacitor, Electron-like),
+   o agente roda a análise estática do REA e inclui o resultado no relatório e no plano. Precisa de Node.js (o instalar.sh instala).
+   Limite: motores nativos do REA (Hopper/Ghidra/IDA) são para PC; não rodam no Termux.
+F) REA + Android: o instalar.sh também baixa o JADX (verifica o SHA-256) e instala Java 21. A análise do REA (manifesto, componentes,
+   permissões, classes) pode levar alguns minutos e usa bastante memória; apps grandes podem falhar no celular.
+   Não é feita análise de APK dividido (splits), assinatura nem de bibliotecas nativas.
+G) Criar app novo: em "Meus apps analisados", toque "Criar app novo e publicar no GitHub" (precisa do token do GitHub conectado).
+   O agente escreve um app original a partir do plano, cria um repositório privado e o GitHub compila o APK (Actions > Build APK > Run workflow).
+H) Personagem 3D (modo simples): toque "FAZER TUDO AUTOMATICAMENTE" e escolha GLB, GLTF, OBJ ou ZIP. O agente lê, analisa, converte para GLB,
+   salva na biblioteca (SQLite) e TESTA os movimentos de verdade num visualizador 3D (precisa de internet para carregar o visualizador).
+   FBX, rigging automático e biblioteca de movimentos ainda NÃO estão disponíveis (dependem de conectores externos preparados pelo responsável).
+   Modo avançado (chaves, GitHub, análise de apps): botão "Modo avançado", protegido por código de 4 números criado na 1ª vez.
